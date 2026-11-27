@@ -1,0 +1,131 @@
+//Texto que se muestra en la consola del navegador
+console.log("Welcome, User curious! My name is Tomatín, and I am the mascot of this Pomodoro timer. I will help you stay focused and productive while you work on your tasks. Let's get started!");
+console.log(`
+    🍅
+   (••)
+  <(  )>
+   /  \\
+`);
+
+//Variables
+//Variables para cambiar al tiempo largo
+const largo = document.querySelector(".largo"); //No se reasigna, solo cambia su contenido 
+const breve = document.querySelector(".breve");
+const time = document.getElementById("time");
+
+//Variables para el temporizador
+let timer;
+let timeLeft = 25 * 60; // 25 minutos en segundos
+let corriendo = false; //Variable que recuerde el estado del temporizador, si está corriendo o no
+let largoActivo = false; //Variable que recuerde si el tiempo largo está activo o no
+//let breveActivo = true; //Variable que recuerde si el tiempo breve está activo o no
+const startButton = document.querySelector(".start-button"); //Botón de inicio del temporizador
+const startIcon = document.querySelector(".start-icon"); //Icono del botón de inicio del temporizador
+const tomatico = document.querySelector(".tomato"); //Imagen del tomate que se mueve al iniciar el temporizador
+//Variable para el tiempo de descanso
+let enDescanso = false; //Variable que recuerde si el tiempo de descanso está activo o no
+
+//Variables para la animación del tomate
+const tomatoImages = [
+    "img/tomatico-1.png",
+    "img/tomatico2-.png",
+    "img/tomatico4.png",
+    "img/tomatico2-.png",
+    "img/tomatico_3.png",
+    "img/tomatico2-.png",
+    "img/tomatico4.png",
+    "img/tomatico2-.png"
+];
+let tomateTimer;
+let tomatePos = 0; //Posición inicial del tomate
+
+//Función para detener
+const detener = () => {
+  clearInterval(timer);
+  clearInterval(tomateTimer);
+  corriendo = false;
+  startIcon.src = "img/button-start.png";
+};
+
+//Función para el tiempos de descanso
+const tiempoDescanso = () => {
+  timeLeft = 5 * 60; // 5 minutos en segundos
+  time.textContent = formatearTiempo(timeLeft);
+  enDescanso = true;
+  
+};
+
+//Cambiar al tiempo largo
+largo.addEventListener("click", () => {
+    largoActivo = true;
+    largo.classList.add("activo");
+    breve.classList.remove("activo");
+    timeLeft = 45 * 60;
+    time.textContent = formatearTiempo(timeLeft);
+    detener(); //Detener el temporizador si estaba corriendo
+    enDescanso = false; //Porque ya no se está descansando
+    tomatico.src = "img/tomatico-1.png";
+});
+
+//Cambiar al tiempo breve
+breve.addEventListener("click", () => {
+    largoActivo = false;
+    breve.classList.add("activo");
+    largo.classList.remove("activo");   
+    timeLeft = 25 * 60; 
+    time.textContent = formatearTiempo(timeLeft);
+    detener(); //Detener el temporizador si estaba corriendo
+    enDescanso = false; //Porque ya no se está descansando
+    tomatico.src = "img/tomatico-1.png";
+});
+
+startButton.addEventListener("click", () => {
+    if (corriendo === true) {
+        detener(); // cuando se detiene
+    } else {
+        corriendo = true;
+        startIcon.src = "img/pause.png"; // cuando se inicia
+        //El tic del reloj que dice el tiempo que va pasando, se ejecuta cada segundo
+        timer = setInterval(() => {
+            timeLeft--; //Resta 1 a timelLeft cada segundo
+            time.textContent = formatearTiempo(timeLeft); //Actualiza el tiempo en pantalla
+            //Si llega a cero
+            if (timeLeft <= 0) {
+                detener(); //Detener el temporizador si estaba corriendo
+                if (enDescanso === true) {
+                    enDescanso = false; //Porque ya no se está descansando
+                    if (largoActivo) {
+                        timeLeft = 45 * 60; // 45 minutos en segundos
+                    } else { //else if (breveActivo) 
+                        timeLeft = 25 * 60; // 25 minutos en segundos
+                    }
+                    time.textContent = formatearTiempo(timeLeft);
+                    tomatico.src = "img/letsfocus.png";
+                } else {
+                    tiempoDescanso();
+                    tomatico.src = "img/timetorecharge.png"; //Cambia la imagen del tomate a la de descanso
+                }
+                alert("¡Finished! Time's up!"); //Alerta cuando el tiempo se acaba
+            }
+        }, 1000); // cierra el setInterval del reloj
+
+        //Animación del tomate
+        tomateTimer = setInterval(() => {
+            tomatePos++;
+            if (tomatePos >= tomatoImages.length) {
+                tomatePos = 0;
+            }
+            tomatico.src = tomatoImages[tomatePos];
+        }, 1200); // cierra el setInterval del tomate
+    } // cierra el else
+}); // cierra el addEventListener del botón de play
+
+
+//función para actualizar el temporizador
+function formatearTiempo(segundos) {
+    const minutos = Math.floor(segundos / 60);
+    const segundosSobrantes = segundos % 60; //Nos da el residuo de la división, es decir, los segundos que sobran
+    
+    return String(minutos).padStart(2, "0") + ":" + String(segundosSobrantes).padStart(2, "0");
+}
+

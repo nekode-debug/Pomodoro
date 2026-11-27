@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chewy&display=block" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Puntos blancos -->
+     <img src="img/punto-blanco.png" alt="Punto blanco" class="punto1-blanco">
+    <!-- Encabezado -->
+    <header>
+        <h1>Tomatime</h1>
+    </header>
+     <!-- Animación del tomate -->
+    <div class="tomato-animation">
+        <img src="img/tomatico-1.png" alt="Tomate" class="tomato">
+    </div>
+    <div class="container">
+        <div class="options">
+            <a class="breve activo">Breve</a>
+            <a class="largo">Largo</a>
+        </div>
+        <div class="timer">
+            <h2 id="time">25:00</h2>
+            <button class="start-button">
+                <img src="img/button-start.png" alt="Iniciar" class="start-icon">
+            </button>
+        </div>
+    </div>    
+    <script src="script.js"></script>
+</body>
+</html>
