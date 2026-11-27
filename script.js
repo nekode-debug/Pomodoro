@@ -18,7 +18,6 @@ let timer;
 let timeLeft = 25 * 60; // 25 minutos en segundos
 let corriendo = false; //Variable que recuerde el estado del temporizador, si está corriendo o no
 let largoActivo = false; //Variable que recuerde si el tiempo largo está activo o no
-//let breveActivo = true; //Variable que recuerde si el tiempo breve está activo o no
 const startButton = document.querySelector(".start-button"); //Botón de inicio del temporizador
 const startIcon = document.querySelector(".start-icon"); //Icono del botón de inicio del temporizador
 const tomatico = document.querySelector(".tomato"); //Imagen del tomate que se mueve al iniciar el temporizador
