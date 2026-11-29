@@ -38,6 +38,8 @@ const tomatoImages = [
 let tomateTimer;
 let tomatePos = 0; //Posición inicial del tomate
 
+//Constantes para cambiar los valores en un solo lugar y que se refleje en todo el código
+
 //Función para detener
 const detener = () => {
   clearInterval(timer);

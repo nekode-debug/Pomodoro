@@ -20,6 +20,16 @@ html {
   }
 }
 
+/*Esto es para la animación de la nieve */
+@keyframes nieveCayendo {
+  from {
+    /* cómo está al principio */
+  }
+  to {
+    /* cómo está al final */
+  }
+}
+
 body {
   background-color: #5CE1E6;
   padding-top: 30px;
@@ -37,8 +47,9 @@ body {
   z-index: 9999;
   left: 0;
   top: 0;
-
+  animation: nieveCayendo 5s linear infinite;
 }
+
 
 h1 {
   font-size: 3rem;
