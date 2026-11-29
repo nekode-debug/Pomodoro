@@ -13,9 +13,14 @@ const largo = document.querySelector(".largo"); //No se reasigna, solo cambia su
 const breve = document.querySelector(".breve");
 const time = document.getElementById("time");
 
+//Constantes para cambiar los valores en un solo lugar y que se refleje en todo el código
+const MINUTOS_BREVE = 25;
+const MINUTOS_LARGO = 45;
+const MINUTOS_DESCANSO = 5;
+
 //Variables para el temporizador
 let timer;
-let timeLeft = 25 * 60; // 25 minutos en segundos
+let timeLeft = MINUTOS_BREVE * 60; // convierte a segundos
 let corriendo = false; //Variable que recuerde el estado del temporizador, si está corriendo o no
 let largoActivo = false; //Variable que recuerde si el tiempo largo está activo o no
 const startButton = document.querySelector(".start-button"); //Botón de inicio del temporizador
@@ -38,7 +43,8 @@ const tomatoImages = [
 let tomateTimer;
 let tomatePos = 0; //Posición inicial del tomate
 
-//Constantes para cambiar los valores en un solo lugar y que se refleje en todo el código
+//Para mostra el valor incial del temporizador en pantalla cualquiera que sea
+time.textContent = formatearTiempo(timeLeft);
 
 //Función para detener
 const detener = () => {
@@ -50,7 +56,7 @@ const detener = () => {
 
 //Función para el tiempos de descanso
 const tiempoDescanso = () => {
-  timeLeft = 5 * 60; // 5 minutos en segundos
+  timeLeft = MINUTOS_DESCANSO * 60; //  convierte a segundos
   time.textContent = formatearTiempo(timeLeft);
   enDescanso = true;
   
@@ -61,7 +67,7 @@ largo.addEventListener("click", () => {
     largoActivo = true;
     largo.classList.add("activo");
     breve.classList.remove("activo");
-    timeLeft = 45 * 60;
+    timeLeft = MINUTOS_LARGO * 60;
     time.textContent = formatearTiempo(timeLeft);
     detener(); //Detener el temporizador si estaba corriendo
     enDescanso = false; //Porque ya no se está descansando
@@ -73,7 +79,7 @@ breve.addEventListener("click", () => {
     largoActivo = false;
     breve.classList.add("activo");
     largo.classList.remove("activo");   
-    timeLeft = 25 * 60; 
+    timeLeft = MINUTOS_BREVE * 60; 
     time.textContent = formatearTiempo(timeLeft);
     detener(); //Detener el temporizador si estaba corriendo
     enDescanso = false; //Porque ya no se está descansando
@@ -96,9 +102,9 @@ startButton.addEventListener("click", () => {
                 if (enDescanso === true) {
                     enDescanso = false; //Porque ya no se está descansando
                     if (largoActivo) {
-                        timeLeft = 45 * 60; // 45 minutos en segundos
+                        timeLeft = MINUTOS_LARGO * 60; //  convierte a segundos
                     } else { //else if (breveActivo) 
-                        timeLeft = 25 * 60; // 25 minutos en segundos
+                        timeLeft = MINUTOS_BREVE * 60; //  convierte a segundos
                     }
                     time.textContent = formatearTiempo(timeLeft);
                     tomatico.src = "img/letsfocus.png";
