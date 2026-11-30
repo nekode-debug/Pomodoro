@@ -14,7 +14,7 @@ const breve = document.querySelector(".breve");
 const time = document.getElementById("time");
 
 //Constantes para cambiar los valores en un solo lugar y que se refleje en todo el código
-const MINUTOS_BREVE = 25;
+const MINUTOS_BREVE = 1;
 const MINUTOS_LARGO = 45;
 const MINUTOS_DESCANSO = 5;
 
@@ -40,8 +40,25 @@ const tomatoImages = [
     "img/tomatico4.png",
     "img/tomatico2-.png"
 ];
-let tomateTimer;
+let tomateTimer; //Temporizador para la animación del tomate
 let tomatePos = 0; //Posición inicial del tomate
+
+//Haciendo el ciclo para que la nieve caiga
+function crearNieve() {
+    for (let i = 0; i < 45; i++) {
+        //Crear el elemento de la nieve
+        const nieve = document.createElement("img");
+        //Configurar el elemento de la nieve
+        nieve.src = "img/punto-blanco.png";
+        nieve.classList.add("punto1-blanco");
+        nieve.style.left = Math.random()*100 + "vw"; //Posición aleatoria en el eje X
+        nieve.style.animationDelay = Math.random()*(-3) + "s"; //Retraso aleatorio en la animación
+        //Ponerlo en el body
+        document.body.appendChild(nieve);
+    }
+}
+//Llamando a la función para crear la nieve
+crearNieve();
 
 //Para mostra el valor incial del temporizador en pantalla cualquiera que sea
 time.textContent = formatearTiempo(timeLeft);
@@ -50,6 +67,7 @@ time.textContent = formatearTiempo(timeLeft);
 const detener = () => {
   clearInterval(timer);
   clearInterval(tomateTimer);
+  document.body.classList.remove("nevando");  // se congela
   corriendo = false;
   startIcon.src = "img/button-start.png";
 };
@@ -91,6 +109,7 @@ startButton.addEventListener("click", () => {
         detener(); // cuando se detiene
     } else {
         corriendo = true;
+        document.body.classList.add("nevando");     // empieza a nevar
         startIcon.src = "img/pause.png"; // cuando se inicia
         //El tic del reloj que dice el tiempo que va pasando, se ejecuta cada segundo
         timer = setInterval(() => {
@@ -112,7 +131,6 @@ startButton.addEventListener("click", () => {
                     tiempoDescanso();
                     tomatico.src = "img/timetorecharge.png"; //Cambia la imagen del tomate a la de descanso
                 }
-                alert("¡Finished! Time's up!"); //Alerta cuando el tiempo se acaba
             }
         }, 1000); // cierra el setInterval del reloj
 

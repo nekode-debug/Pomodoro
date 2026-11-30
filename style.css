@@ -24,9 +24,11 @@ html {
 @keyframes nieveCayendo {
   from {
     /* cómo está al principio */
+    top: -20vh;
   }
   to {
     /* cómo está al final */
+    top: 120vh;
   }
 }
 
@@ -48,8 +50,13 @@ body {
   left: 0;
   top: 0;
   animation: nieveCayendo 5s linear infinite;
+  animation-play-state: paused;
 }
 
+/* Esto es para que la animación de la nieve se active cuando el temporizador esté corriendo */
+.nevando .punto1-blanco {
+  animation-play-state: running;
+}
 
 h1 {
   font-size: 3rem;
