@@ -14,9 +14,14 @@ const breve = document.querySelector(".breve");
 const time = document.getElementById("time");
 
 //Constantes para cambiar los valores en un solo lugar y que se refleje en todo el código
-const MINUTOS_BREVE = 1;
+const MINUTOS_BREVE = 25;
 const MINUTOS_LARGO = 45;
 const MINUTOS_DESCANSO = 5;
+
+//Variables para el sonido
+const cambiar_modo = new Audio("audios/modo-cambiar.mp3"); //Crea un objeto de audio
+const play_pause = new Audio("audios/play-pause.mp3"); //Crea un objeto de audio
+const alarma = new Audio("audios/campana.wav"); //Crea un objeto de audio
 
 //Variables para el temporizador
 let timer;
@@ -52,13 +57,22 @@ function crearNieve() {
         nieve.src = "img/punto-blanco.png";
         nieve.classList.add("punto1-blanco");
         nieve.style.left = Math.random()*100 + "vw"; //Posición aleatoria en el eje X
-        nieve.style.animationDelay = Math.random()*(-3) + "s"; //Retraso aleatorio en la animación
+        nieve.style.animationDelay = Math.random()*(20) + "s"; //Retraso aleatorio en la animación
         //Ponerlo en el body
         document.body.appendChild(nieve);
     }
 }
 //Llamando a la función para crear la nieve
 crearNieve();
+
+//Función para reiniciar la nieve
+const reiniciarNieve = () => {
+    const todos = document.querySelectorAll(".punto1-blanco");
+    todos.forEach((nieve) => {
+        nieve.remove();
+    });
+    crearNieve(); //Para poner puntos nuevos
+};
 
 //Para mostra el valor incial del temporizador en pantalla cualquiera que sea
 time.textContent = formatearTiempo(timeLeft);
@@ -90,6 +104,9 @@ largo.addEventListener("click", () => {
     detener(); //Detener el temporizador si estaba corriendo
     enDescanso = false; //Porque ya no se está descansando
     tomatico.src = "img/tomatico-1.png";
+    reiniciarNieve(); //Reinicia la nieve para que caiga de nuevo
+    cambiar_modo.currentTime = 0; //Reinicia el sonido para que se pueda reproducir de nuevo
+    cambiar_modo.play(); //Reproduce el sonido
 });
 
 //Cambiar al tiempo breve
@@ -102,15 +119,22 @@ breve.addEventListener("click", () => {
     detener(); //Detener el temporizador si estaba corriendo
     enDescanso = false; //Porque ya no se está descansando
     tomatico.src = "img/tomatico-1.png";
+    reiniciarNieve(); //Reinicia la nieve para que caiga de nuevo
+    cambiar_modo.currentTime = 0; //Reinicia el sonido para que se pueda reproducir de nuevo
+    cambiar_modo.play(); //Reproduce el sonido
 });
 
 startButton.addEventListener("click", () => {
     if (corriendo === true) {
         detener(); // cuando se detiene
+        play_pause.currentTime = 0; 
+        play_pause.play(); //Pausa el sonido
     } else {
         corriendo = true;
         document.body.classList.add("nevando");     // empieza a nevar
         startIcon.src = "img/pause.png"; // cuando se inicia
+        play_pause.currentTime = 0; 
+        play_pause.play(); //Reproduce el sonido
         //El tic del reloj que dice el tiempo que va pasando, se ejecuta cada segundo
         timer = setInterval(() => {
             timeLeft--; //Resta 1 a timelLeft cada segundo
@@ -118,6 +142,7 @@ startButton.addEventListener("click", () => {
             //Si llega a cero
             if (timeLeft <= 0) {
                 detener(); //Detener el temporizador si estaba corriendo
+                alarma.play(); //Reproduce el sonido de la alarma
                 if (enDescanso === true) {
                     enDescanso = false; //Porque ya no se está descansando
                     if (largoActivo) {
@@ -127,9 +152,11 @@ startButton.addEventListener("click", () => {
                     }
                     time.textContent = formatearTiempo(timeLeft);
                     tomatico.src = "img/letsfocus.png";
+                    reiniciarNieve(); //Reinicia la nieve para que caiga de nuevo
                 } else {
                     tiempoDescanso();
                     tomatico.src = "img/timetorecharge.png"; //Cambia la imagen del tomate a la de descanso
+                    reiniciarNieve(); //Reinicia la nieve para que caiga de nuevo
                 }
             }
         }, 1000); // cierra el setInterval del reloj

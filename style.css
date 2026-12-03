@@ -48,7 +48,7 @@ body {
   position: fixed;
   z-index: 9999;
   left: 0;
-  top: 0;
+  top: -20vh;
   animation: nieveCayendo 5s linear infinite;
   animation-play-state: paused;
 }
