@@ -43,4 +43,4 @@ Este programa es un temporizador con una interfaz gráfica adorable y divertida.
 ## 🎨 Créditos
 
 - Ilustraciones: El autor de este proyecto
-- Sonidos:  https://www.e2s.com/es/references-and-guidelines/listen-and-download-alarm-tones https://pixabay.com/es/sound-effects/pel%C3%ADculas-y-efectos-especiales-button-ui-sound-effect-395762/
+- Sonidos:  https://www.e2s.com/es/references-and-guidelines/listen-and-download-alarm-tones, https://pixabay.com/es/sound-effects/pel%C3%ADculas-y-efectos-especiales-button-ui-sound-effect-395762/
