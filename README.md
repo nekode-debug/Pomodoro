@@ -6,7 +6,7 @@ Este programa es un temporizador con una interfaz gráfica adorable y divertida.
   <img src="img/git_tomatin.gif" alt="Tomatín en acción" width="400">
 </p>
 
-🔗 **Pruébalo aquí:** [enlace de GitHub Pages]
+🔗 **Pruébalo aquí:** (https://nekode-debug.github.io/Pomodoro/)
 
 ## ✨ Funciones
 
