@@ -160,3 +160,51 @@ h1:hover {
   height: 150px;
   width: auto;
 }
+/*Controles*/
+.controles {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+/*Botón de nieve */
+.snow-button {
+  display: inline-block;
+  background-color: transparent;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.snow-button:hover {
+  transform: scale(1.1);
+}
+
+.snow_icon {
+  height: 4.25rem;
+  cursor: pointer;
+}
+
+/*Botón de reinicio */
+.reset-button {
+  display: inline-block;
+  background-color: transparent;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.reset-button:hover {
+  transform: scale(1.1);
+}
+
+.reset-icon {
+  height: 4.25rem;
+  cursor: pointer;
+}
+
+/*Para esconder la nieve*/
+.sin-nieve .punto1-blanco {
+  display: none;
+}

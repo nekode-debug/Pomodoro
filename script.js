@@ -22,9 +22,11 @@ const MINUTOS_DESCANSO = 5;
 const cambiar_modo = new Audio("audios/modo-cambiar.mp3"); //Crea un objeto de audio
 const play_pause = new Audio("audios/play-pause.mp3"); //Crea un objeto de audio
 const alarma = new Audio("audios/campana.wav"); //Crea un objeto de audio
+const nieve = new Audio("audios/sonido_quita_nieve.mp3"); 
 
 //Variables para el temporizador
 let timer;
+let horaFin; //Momento exacto en el que debe terminar el temporizador
 let timeLeft = MINUTOS_BREVE * 60; // convierte a segundos
 let corriendo = false; //Variable que recuerde el estado del temporizador, si está corriendo o no
 let largoActivo = false; //Variable que recuerde si el tiempo largo está activo o no
@@ -33,6 +35,13 @@ const startIcon = document.querySelector(".start-icon"); //Icono del botón de i
 const tomatico = document.querySelector(".tomato"); //Imagen del tomate que se mueve al iniciar el temporizador
 //Variable para el tiempo de descanso
 let enDescanso = false; //Variable que recuerde si el tiempo de descanso está activo o no
+
+//Variables para el botón de reinicio
+const reiniciarButton = document.querySelector(".reset-button"); //Botón de reinicio del temporizador
+
+//Variables para el botón de nieve
+/*Botón de nieve */
+const nieveButton = document.querySelector(".snow-button"); //Botón de nieve
 
 //Variables para la animación del tomate
 const tomatoImages = [
@@ -124,12 +133,37 @@ breve.addEventListener("click", () => {
     cambiar_modo.play(); //Reproduce el sonido
 });
 
+//Función para reiniciar el temporizador
+reiniciarButton.addEventListener("click", () => {
+    if (largoActivo) {
+        timeLeft = MINUTOS_LARGO * 60; //  convierte a segundos
+    } else { 
+        timeLeft = MINUTOS_BREVE * 60; //  convierte a segundos
+    }
+    time.textContent = formatearTiempo(timeLeft);
+    detener(); //Detener el temporizador si estaba corriendo
+    enDescanso = false; //Porque ya no se está descansando
+    tomatico.src = "img/tomatico-1.png";
+    reiniciarNieve(); //Reinicia la nieve para que caiga de nuevo
+    cambiar_modo.currentTime = 0; //Reinicia el sonido para que se pueda reproducir de nuevo
+    play_pause.play(); //Reproduce el sonido
+});
+
+//Función para quitar o colocar la nieve
+nieveButton.addEventListener("click", () => {
+    document.body.classList.toggle("sin-nieve"); //Quita o coloca la nieve
+    nieve.currentTime = 0; //Reinicia el sonido para que se pueda reproducir de nuevo
+    nieve.play(); //Reproduce el sonido
+});
+
+//Función para el botón de play/pause
 startButton.addEventListener("click", () => {
     if (corriendo === true) {
         detener(); // cuando se detiene
         play_pause.currentTime = 0; 
         play_pause.play(); //Pausa el sonido
     } else {
+        horaFin = Date.now() + timeLeft * 1000; //Calcula el momento exacto en el que debe terminar el temporizador
         corriendo = true;
         document.body.classList.add("nevando");     // empieza a nevar
         startIcon.src = "img/pause.png"; // cuando se inicia
@@ -137,7 +171,7 @@ startButton.addEventListener("click", () => {
         play_pause.play(); //Reproduce el sonido
         //El tic del reloj que dice el tiempo que va pasando, se ejecuta cada segundo
         timer = setInterval(() => {
-            timeLeft--; //Resta 1 a timelLeft cada segundo
+            timeLeft = Math.round((horaFin - Date.now())/1000); //Resta 1 a timelLeft cada segundo
             time.textContent = formatearTiempo(timeLeft); //Actualiza el tiempo en pantalla
             //Si llega a cero
             if (timeLeft <= 0) {
