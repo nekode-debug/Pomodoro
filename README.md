@@ -1,6 +1,6 @@
 # 🍅 Tomatime
 
-Este programa es un temporizador con una interfaz gráfica adorable y divertida. Podrá ayudar a cualquiera que desee concentrarse por una determinada cantidad de tiempo. Ya sea a la forma tradicional (25 minutos) o para alcanzar un estado de flow (45 minutos).
+Este programa es un temporizador con una interfaz gráfica adorable y divertida. Podrá ayudar a cualquiera que desee concentrarse por una determinada cantidad de tiempo. Ya sea a la forma tradicional (25 minutos) o para alcanzar un estado de flow (45 minutos). Por ahora solo en encuentra en versión de escritorio, pero más adelante también tendrá una versión en celular.
 
 <p align="center">
   <img src="img/git_tomatin.gif" alt="Tomatín en acción" width="400">
