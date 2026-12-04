@@ -2,7 +2,9 @@
 
 Este programa es un temporizador con una interfaz gráfica adorable y divertida. Podrá ayudar a cualquiera que desee concentrarse por una determinada cantidad de tiempo. Ya sea a la forma tradicional (25 minutos) o para alcanzar un estado de flow (45 minutos).
 
-![Tomatín en acción](img/git_tomatin.gif)
+<p align="center">
+  <img src="img/git_tomatin.gif" alt="Tomatín en acción" width="400">
+</p>
 
 🔗 **Pruébalo aquí:** [enlace de GitHub Pages]
 
