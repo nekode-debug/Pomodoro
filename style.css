@@ -8,18 +8,6 @@ html {
   font-size: 16px; /* base para 1rem */
 }
 
-@media (max-width: 768px) {
-  html {
-    font-size: 14px; /* más pequeño en tablets */
-  }
-}
-
-@media (max-width: 480px) {
-  html {
-    font-size: 12px; /* más pequeño en celulares */
-  }
-}
-
 /*Esto es para la animación de la nieve */
 @keyframes nieveCayendo {
   from {
@@ -208,4 +196,22 @@ h1:hover {
 /*Para esconder la nieve*/
 .sin-nieve .punto1-blanco {
   display: none;
+}
+
+/*Estilo para el celular*/
+
+@media (max-width: 768px) {
+  html {
+    font-size: 14px; /* más pequeño en tablets */
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 12px;
+  }
+
+  #time {
+    font-size: 25vw;
+  }
 }
